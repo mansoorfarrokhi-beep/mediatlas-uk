@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <meta name="description" content="MediAtlas UK — a medicine reference prototype for the UK.">
+  <title>MediAtlas UK | Medicine reference</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="MediAtlas UK home">
+      <span class="brand-mark">M</span>
+      <span><strong>MediAtlas</strong><small>UK MEDICINE REFERENCE</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#medicines" data-i18n="nav_medicines">Medicines</a>
+      <a href="#tools" data-i18n="nav_tools">Tools</a>
+      <a href="#about" data-i18n="nav_about">About</a>
+    </nav>
+    <div class="header-actions">
+      <select id="language" aria-label="Language">
+        <option value="en">English</option><option value="fa">فارسی</option><option value="ar">العربية</option>
+        <option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="es">Español</option>
+        <option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option>
+        <option value="tr">Türkçe</option><option value="zh">简体中文</option>
+      </select>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span><span data-i18n="eyebrow">UK-focused medicine reference</span></div>
+        <h1 data-i18n="hero_title">Clear medicine information.<br><em>More confident decisions.</em></h1>
+        <p data-i18n="hero_sub">A practical reference experience for healthcare professionals, students and the public.</p>
+        <div class="hero-search">
+          <span class="search-icon">⌕</span>
+          <input id="heroSearch" type="search" placeholder="Search a medicine or active ingredient…" data-i18n-placeholder="search_placeholder">
+          <button id="searchBtn" data-i18n="search">Search</button>
+        </div>
+        <div class="hero-foot"><span>⌕ <span data-i18n="quick_search">Search by medicine name or ingredient</span></span><span>◈ <span data-i18n="uk_context">UK-focused content structure</span></span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="glass-card">
+          <div class="glass-top"><span class="tiny-dot"></span><span class="tiny-dot"></span><span class="tiny-dot"></span><b>MEDICINE PROFILE</b></div>
+          <div class="pill-illustration"><span></span></div>
+          <div class="fake-line wide"></div><div class="fake-line"></div><div class="fake-line short"></div>
+          <div class="glass-bottom"><span>✓</span> Evidence-led structure</div>
+        </div>
+        <div class="float-tag tag-a">MHRA-aware</div><div class="float-tag tag-b">11 languages</div>
+        <div class="hero-cross">+</div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div><b>01</b><span data-i18n="trust1">Medicine discovery</span></div>
+      <div><b>02</b><span data-i18n="trust2">Practical health tools</span></div>
+      <div><b>03</b><span data-i18n="trust3">Multilingual interface</span></div>
+      <div><b>04</b><span data-i18n="trust4">UK safety-first approach</span></div>
+    </section>
+
+    <section class="section" id="medicines">
+      <div class="section-heading">
+        <div><div class="eyebrow dark"><span class="section-dot"></span><span data-i18n="library_label">REFERENCE LIBRARY</span></div>
+          <h2 data-i18n="library_title">Explore medicines</h2>
+          <p data-i18n="library_sub">Search the demonstration catalogue by generic name or medicine class.</p></div>
+        <div class="filter-wrap"><select id="categoryFilter" aria-label="Filter medicines">
+          <option value="all">All categories</option><option value="Pain relief">Pain relief</option><option value="Antibiotic">Antibiotics</option>
+          <option value="Cardiovascular">Cardiovascular</option><option value="Diabetes">Diabetes</option><option value="Other">Other</option>
+        </select></div>
+      </div>
+      <div class="search-row"><div class="search-box"><span>⌕</span><input id="librarySearch" type="search" placeholder="Search medicines…" data-i18n-placeholder="search_placeholder"><kbd>⌘ K</kbd></div><span class="result-count" id="resultCount">8 example entries</span></div>
+      <div class="medicine-grid" id="medicineGrid"></div>
+      <div class="data-note"><span>ⓘ</span><span data-i18n="demo_note">Demonstration catalogue only. Entries are not clinical guidance and must not be used to make treatment decisions.</span></div>
+    </section>
+
+    <section class="tools-section" id="tools">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="pulse"></span><span data-i18n="tools_label">QUICK UTILITIES</span></div>
+          <h2 data-i18n="tools_title">Useful everyday tools</h2>
+          <p data-i18n="tools_sub">Simple calculators for general reference. Check results independently.</p></div>
+      </div>
+      <div class="tools-grid">
+        <article class="tool-card">
+          <div class="tool-icon bmi-icon">↗</div><h3 data-i18n="bmi_title">BMI calculator</h3><p data-i18n="bmi_sub">Estimate body mass index from height and weight.</p>
+          <div class="field-row"><label><span data-i18n="height_cm">Height (cm)</span><input id="height" type="number" min="1" placeholder="170"></label><label><span data-i18n="weight_kg">Weight (kg)</span><input id="weight" type="number" min="1" placeholder="70"></label></div>
+          <button class="tool-button" id="bmiBtn" data-i18n="calculate">Calculate</button><div class="tool-result" id="bmiResult" aria-live="polite">—</div>
+        </article>
+        <article class="tool-card">
+          <div class="tool-icon convert-icon">⇄</div><h3 data-i18n="conversion_title">Unit conversion</h3><p data-i18n="conversion_sub">Convert milligrams and grams.</p>
+          <label class="full-label"><span data-i18n="amount">Amount</span><input id="amount" type="number" min="0" step="any" placeholder="500"></label>
+          <div class="field-row"><label><span data-i18n="from">From</span><select id="fromUnit"><option value="mg">mg</option><option value="g">g</option></select></label><label><span data-i18n="to">To</span><select id="toUnit"><option value="g">g</option><option value="mg">mg</option></select></label></div>
+          <button class="tool-button" id="convertBtn" data-i18n="convert">Convert</button><div class="tool-result" id="convertResult" aria-live="polite">—</div>
+        </article>
+        <article class="safety-card">
+          <div class="safety-symbol">!</div><div><div class="eyebrow"><span data-i18n="safety_label">SAFETY FIRST</span></div><h3 data-i18n="safety_title">Not a substitute for clinical judgement</h3><p data-i18n="safety_text">Always check the current official product information and seek advice from an appropriately qualified healthcare professional.</p><a href="https://www.gov.uk/government/organisations/medicines-and-healthcare-products-regulatory-agency" target="_blank" rel="noopener noreferrer">MHRA official website ↗</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-mark">M</div><div><div class="eyebrow dark"><span class="section-dot"></span><span data-i18n="about_label">ABOUT THE PROJECT</span></div><h2 data-i18n="about_title">Built around clarity, safety and access.</h2><p data-i18n="about_text">MediAtlas UK is a prototype for a multilingual medicine reference platform. The next development phase will focus on licensed UK medicine data, verified sources, accessibility and clinical safety governance.</p></div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">M</span><span><strong>MediAtlas</strong><small>UK MEDICINE REFERENCE</small></span></a><span>Prototype v0.1 · <span data-i18n="footer_note">For evaluation only — not for clinical use</span></span><a href="#top" data-i18n="back_top">Back to top ↑</a></footer>
+
+  <div class="modal-backdrop" id="modal" aria-hidden="true"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div class="modal-kicker">MEDICINE PROFILE · DEMO</div><h2 id="modalTitle"></h2><div class="modal-tags" id="modalTags"></div><p id="modalDescription"></p><div class="modal-warning">ⓘ Demonstration content only. Confirm all medicine information against current UK-authorised sources before use.</div><button class="tool-button" id="modalDone">Close</button></section></div>
+  <script src="app.js"></script>
+</body>
+</html>
